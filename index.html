@@ -1,0 +1,99 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Streaming Website</title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://kit.fontawesome.com/1c3323f262.js" crossorigin="anonymous" defer></script>
+    <script defer src="index.js"></script>
+</head>
+<body>
+    <!-- header containing name and theme -->
+    <header>
+        <div>Music Streaming Platform</div>
+        <div>
+            <label class="switch" for="themeToggle">
+                <input type="checkbox" id="themeToggle" class="switch-input" role="switch" onclick="toggleTheme()" />
+                <span class="switch-track" aria-hidden="true">
+                    <span class="switch-thumb"></span>
+                </span>
+                <span class="switch-label">Switch to dark theme</span>
+            </label>
+        </div>
+    </header>
+
+    <!-- platform interface -->
+    <main>
+        <!-- list of all songs with filter -->
+        <aside class="left-aside">
+            <div class="playlist-sign" style="margin-top: 0.5rem;">All songs</div>
+            <article style="border-bottom: 0.0625rem dashed #5A5A6B; padding: 0 0.5rem 0.5rem 0.5rem;">
+                <p class="songs-sign">Filter by genre:</p>
+                <select id="musicGenre" class="select-control">
+                    <option value="all">All</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">▾</span>
+            </article>
+            <div class="search-box" style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
+                <input id="searchSong" type="text" placeholder="Search songs by name" />
+                <div class="search-class"><i class="fa-solid fa-magnifying-glass"></i></div>
+            </div>
+            <article>
+                <div id="songList"></div>
+            </article>
+        </aside>
+
+        <!-- music player -->
+        <section class="main-section">
+            <div id="songCover">
+                <img />
+            </div>
+            <div class="song-board main-section-styles">
+                <div class="song-info">
+                    <div id="songName"></div>
+                    <div id="songArtist"></div>
+                    <div class="song-extra-info">
+                        <div id="songAlbum"></div>
+                        <div class="dot"></div>
+                        <div id="songYear"></div>
+                    </div>
+                </div>
+                <div id="addToPlaylist"><i class="fa-solid fa-circle-plus"></i></div>
+            </div>
+            <div class="seek-group main-section-styles">
+                <span id="currentTime">0:00</span>
+                <input id="seekBar" type="range" min="0" max="100" value="0" />
+                <span id="totalTime">0:00</span>
+            </div>
+            <div class="controls main-section-styles">
+                <div id="prevButton"><i class="fa-solid fa-backward-step"></i></div>
+                <div>
+                    <audio></audio>
+                    <div id="playButton" class="control-button"><i class="fa-solid fa-play"></i></div>
+                    <div id="pauseButton" class="control-button hidden"><i class="fa-solid fa-pause"></i></div>
+                </div>
+                <div id="nextButton"><i class="fa-solid fa-forward-step"></i></div>
+            </div>
+        </section>
+
+        <!-- playlist section -->
+        <aside class="right-aside">
+            <div>
+                <form class="form-style" id="playlistForm">
+                    <input type="text" placeholder="Enter playlist name" id="playlistInput" required />
+                    <button type="submit">+ Create playlist</button>
+                </form>
+            </div>
+            <div>
+                <div class="playlist-sign">All playlists</div>
+                <div class="search-box">
+                    <input id="searchPlaylist" type="text" placeholder="Search playlists by name" />
+                    <div class="search-class"><i class="fa-solid fa-magnifying-glass"></i></div>
+                </div>
+                <div id="playlistList"></div>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>
